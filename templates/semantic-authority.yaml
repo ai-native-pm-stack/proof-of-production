@@ -1,0 +1,176 @@
+# =============================================================================
+# [SYSTEM NAME] — SEMANTIC AUTHORITY DOCUMENT
+# =============================================================================
+# Framework: Semantic Authority v1.1
+# This artifact defines what the system MEANS — not how it's built.
+# Constraints are enforceable. Trade-offs are documented. Silence is permission.
+# =============================================================================
+# Generated as part of a Proof of Production (PoP) engagement.
+# =============================================================================
+
+system: [system-name]
+version: 1.0.0
+status: draft
+mode: strict                          # strict = all BLOCK constraints are enforced
+owner: [team-name]
+last_reviewed: [YYYY-MM-DD]
+
+# =============================================================================
+# 1. GOAL
+# =============================================================================
+
+goal:
+  primary: >
+    [One paragraph describing the system's primary purpose. What does it do,
+    for whom, and what value does it create? Be specific about the business
+    model and success criteria.]
+
+  success_criteria:
+    - "[Measurable criterion 1 — e.g., User can complete X in under Y seconds]"
+    - "[Measurable criterion 2 — e.g., All data scoped to org with zero cross-org leakage]"
+    - "[Measurable criterion 3 — e.g., Platform operates at < $X/month at MVP scale]"
+
+  non_goals:
+    - id: NG-001
+      statement: "[What the system explicitly does NOT do]"
+      rationale: "[Why this is excluded — cost, complexity, regulatory, timeline]"
+
+    - id: NG-002
+      statement: "[Another explicit exclusion]"
+      rationale: "[Why]"
+
+# =============================================================================
+# 2. CONSTRAINTS
+# =============================================================================
+# Constraints are enforceable rules derived from audit findings.
+# Each P0 bug from the Executive Brief should have a corresponding constraint.
+#
+# Levels:
+#   BLOCK  — System cannot ship without satisfying this constraint
+#   WARN   — System should satisfy this before production
+#   INFO   — Recommended but not enforced
+#
+# Naming: C-[DOMAIN]-[DESCRIPTION]-[NNN]
+# Domains: SEC (security), FIN (financial), DATA (data integrity),
+#          API (API design), PERF (performance), OPS (operations)
+# =============================================================================
+
+constraints:
+
+  # ---------------------------------------------------------------------------
+  # SECURITY (SEC)
+  # ---------------------------------------------------------------------------
+
+  - id: C-SEC-NO-SECRETS-IN-CODE-001
+    level: BLOCK
+    statement: >
+      No API keys, tokens, passwords, or connection strings may appear in
+      source code, configuration files committed to version control, or
+      build artifacts. All secrets must be injected via environment variables
+      or a secrets manager at runtime.
+    rationale: >
+      [Reference to audit finding — e.g., "Audit found hardcoded API tokens
+      in 3 services. Secrets in git history persist even after removal."]
+    verification: "grep -r for common secret patterns returns zero matches"
+
+  - id: C-SEC-[DESCRIPTION]-002
+    level: BLOCK
+    statement: "[Constraint derived from audit finding]"
+    rationale: "[Which finding motivated this]"
+    verification: "[How to verify compliance]"
+
+  # ---------------------------------------------------------------------------
+  # FINANCIAL (FIN)
+  # ---------------------------------------------------------------------------
+
+  - id: C-FIN-INTEGER-CENTS-001
+    level: BLOCK
+    statement: >
+      All monetary values must be represented as integer cents (e.g., $10.50
+      stored as 1050). No floating-point arithmetic on money. Display
+      formatting is a presentation concern only.
+    rationale: >
+      Floating-point arithmetic causes rounding errors in financial
+      calculations. Integer cents eliminate this entire class of bug.
+    verification: "No float/double types in monetary fields or calculations"
+
+  # ---------------------------------------------------------------------------
+  # DATA INTEGRITY (DATA)
+  # ---------------------------------------------------------------------------
+
+  - id: C-DATA-[DESCRIPTION]-001
+    level: BLOCK
+    statement: "[Constraint]"
+    rationale: "[Motivation from audit]"
+    verification: "[How to check]"
+
+  # ---------------------------------------------------------------------------
+  # API DESIGN (API)
+  # ---------------------------------------------------------------------------
+
+  - id: C-API-[DESCRIPTION]-001
+    level: BLOCK
+    statement: "[Constraint]"
+    rationale: "[Motivation]"
+    verification: "[How to check]"
+
+  # ---------------------------------------------------------------------------
+  # PERFORMANCE (PERF)
+  # ---------------------------------------------------------------------------
+
+  - id: C-PERF-[DESCRIPTION]-001
+    level: WARN
+    statement: "[Constraint]"
+    rationale: "[Motivation]"
+    verification: "[How to check]"
+
+  # ---------------------------------------------------------------------------
+  # OPERATIONS (OPS)
+  # ---------------------------------------------------------------------------
+
+  - id: C-OPS-[DESCRIPTION]-001
+    level: WARN
+    statement: "[Constraint]"
+    rationale: "[Motivation]"
+    verification: "[How to check]"
+
+# =============================================================================
+# 3. TRADE-OFFS
+# =============================================================================
+# Explicit decisions where we chose one option over another.
+# Documenting trade-offs prevents future debates about "why didn't we..."
+
+trade_offs:
+
+  - id: T-001
+    title: "[Trade-off title — e.g., SQLite over PostgreSQL]"
+    chose: "[What we chose]"
+    over: "[What we rejected]"
+    rationale: >
+      [Why this trade-off was made. Include specific numbers, constraints,
+      or business requirements that drove the decision.]
+    revisit_when: "[Condition that would cause us to reconsider]"
+
+  - id: T-002
+    title: "[Another trade-off]"
+    chose: "[Choice]"
+    over: "[Alternative]"
+    rationale: "[Why]"
+    revisit_when: "[Trigger]"
+
+# =============================================================================
+# 4. DRIFT POLICY
+# =============================================================================
+# How to detect and respond when the system drifts from these constraints.
+
+drift_policy:
+  detection:
+    - "[How drift is detected — e.g., CI check runs constraint verification on every PR]"
+    - "[e.g., Quarterly manual review of all BLOCK constraints]"
+
+  response:
+    - "[What happens when drift is detected — e.g., PR blocked until resolved]"
+    - "[e.g., Constraint violation creates a P0 ticket]"
+
+  review_cadence: "[e.g., Monthly constraint review, quarterly full SAD review]"
+  owner: "[Team or person responsible for SAD maintenance]"
