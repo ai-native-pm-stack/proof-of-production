@@ -2,7 +2,7 @@
 
 **Date:** [Date]
 **Prepared by:** [Author / Team]
-**Classification:** Confidential — Internal Use Only
+**Classification:** Working Draft — Adapt for your context
 **Status:** Final Recommendation
 **Context:** [Brief description of what exercises informed this recommendation]
 
@@ -233,4 +233,4 @@ The question before the team: **[State the decision question clearly, e.g., "Giv
 
 ---
 
-*Prepared using the [Proof of Production (PoP)](https://github.com/YOUR_USERNAME/proof-of-production) methodology.*
+*Prepared using the [Proof of Production (PoP)](https://github.com/ai-native-pm-stack/proof-of-production) methodology.*

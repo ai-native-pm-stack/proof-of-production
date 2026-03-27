@@ -2,7 +2,7 @@
 
 **Date:** [Date]
 **Prepared by:** [Author / Team]
-**Classification:** Confidential — Internal Use Only
+**Classification:** Working Draft — Adapt for your context
 
 ---
 
@@ -158,4 +158,4 @@
 
 ---
 
-*Prepared using the [Proof of Production (PoP)](https://github.com/YOUR_USERNAME/proof-of-production) methodology.*
+*Prepared using the [Proof of Production (PoP)](https://github.com/ai-native-pm-stack/proof-of-production) methodology.*

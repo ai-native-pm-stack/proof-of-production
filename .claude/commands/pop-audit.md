@@ -176,4 +176,4 @@ After each phase, verify:
 ---
 
 *Proof of Production — Methodology by Samson Aligba*
-*Full methodology: PROOF_OF_PRODUCTION.md*
+*Full methodology: METHODOLOGY.md*

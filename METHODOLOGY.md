@@ -4,7 +4,7 @@
 **Author:** Samson Aligba
 **Date:** March 8, 2026
 **Classification:** Methodology Framework — Distributable
-**License:** Proprietary — All Rights Reserved
+**License:** MIT — See `LICENSE`
 
 ---
 

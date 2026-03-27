@@ -1,0 +1,28 @@
+name: Repo Hygiene
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fail on placeholder GitHub usernames
+        run: |
+          if rg -n "YOUR_USERNAME" README.md .claude templates; then
+            echo "Found placeholder GitHub username references."
+            exit 1
+          fi
+
+      - name: Fail on stale methodology filename
+        run: |
+          if rg -n "PROOF_OF_PRODUCTION\.md" README.md .claude templates; then
+            echo "Found stale methodology filename references."
+            exit 1
+          fi

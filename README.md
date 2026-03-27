@@ -104,13 +104,13 @@ PoP ships as a Claude Code slash command. After installation, run `/pop-audit` i
 # From your project root
 mkdir -p .claude/commands
 curl -o .claude/commands/pop-audit.md \
-  https://raw.githubusercontent.com/YOUR_USERNAME/proof-of-production/main/.claude/commands/pop-audit.md
+  https://raw.githubusercontent.com/ai-native-pm-stack/proof-of-production/main/.claude/commands/pop-audit.md
 ```
 
 ### Option 2: Clone and symlink
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/proof-of-production.git ~/proof-of-production
+git clone https://github.com/ai-native-pm-stack/proof-of-production.git ~/proof-of-production
 
 # From any project
 mkdir -p .claude/commands
@@ -122,7 +122,7 @@ ln -s ~/proof-of-production/.claude/commands/pop-audit.md .claude/commands/pop-a
 ```bash
 mkdir -p ~/.claude/commands
 curl -o ~/.claude/commands/pop-audit.md \
-  https://raw.githubusercontent.com/YOUR_USERNAME/proof-of-production/main/.claude/commands/pop-audit.md
+  https://raw.githubusercontent.com/ai-native-pm-stack/proof-of-production/main/.claude/commands/pop-audit.md
 ```
 
 Then in any Claude Code session:
@@ -193,8 +193,16 @@ AI code generation makes functional verification *more* important, not less. Cod
 
 See [LICENSE](./LICENSE).
 
+## Contributing
+
+Community contributions are welcome. See:
+
+- [CONTRIBUTING.md](./CONTRIBUTING.md)
+- [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
+- [SECURITY.md](./SECURITY.md)
+
 ---
 
-*Proof of Production — by [Samson Aligba](https://github.com/YOUR_USERNAME)*
+*Proof of Production — by [Samson Aligba](https://samsonaligba.com)*
 
 *From Proof of Concept to Proof of Production — because shipping is the only metric that matters.*
